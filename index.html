@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Practice Booking a Ride - Interactive Safe Training App</title>
+    <!-- Modern, Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for recognizable icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Container representing the virtual phone simulator -->
+    <div class="virtual-phone">
+        
+        <!-- Virtual Phone Header Bar -->
+        <div class="phone-status-bar">
+            <span class="phone-time" id="live-time">12:30</span>
+            <div class="phone-icons">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Practice Banner (Cleaned up from cartoon game to high fidelity mockup center) -->
+        <div class="practice-banner">
+            <div class="banner-badge"><i class="fa-solid fa-shield-halved"></i> SAFETY SANDBOX</div>
+            <div class="banner-text">Practice booking a ride safely. No real-world charges.</div>
+        </div>
+
+        <!-- APP CONTENT SHELL -->
+        <div class="app-viewport">
+
+            <!-- ========================================== -->
+            <!-- 0. WELCOME / MODE SELECTION SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-welcome" class="app-screen active">
+                <div class="welcome-container">
+                    <div class="logo-area">
+                        <span class="uber-text-mock">uber</span>
+                        <span class="trainer-tag">TRAINER</span>
+                    </div>
+                    <div class="welcome-image">
+                        <i class="fa-solid fa-route welcome-icon"></i>
+                    </div>
+                    <h2 class="welcome-title">Learn How to Book a Ride!</h2>
+                    <p class="welcome-subtitle">Welcome! Practice booking a taxi in a safe sandbox. Nothing is real, so you can't make mistakes!</p>
+                    
+                    <div class="mode-options">
+                        <!-- Custom styled bright Guided Walkthrough Button -->
+                        <button class="btn btn-guided-flow btn-large ripple" id="btn-start-guided">
+                            <div class="btn-icon-wrapper"><i class="fa-solid fa-hands-helping"></i></div>
+                            <div class="btn-text-content">
+                                <span class="btn-title-main">Guided Walkthrough</span>
+                                <span class="btn-desc">Sathi (your guide) will show you what to tap.</span>
+                            </div>
+                        </button>
+                        
+                        <button class="btn btn-secondary btn-large ripple" id="btn-start-solo">
+                            <div class="btn-icon-wrapper"><i class="fa-solid fa-trophy"></i></div>
+                            <div class="btn-text-content">
+                                <span class="btn-title-main">Practice Solo Mode</span>
+                                <span class="btn-desc">Book a ride by yourself and earn a certificate!</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 1. HOME SCREEN (MAP & QUICK SEARCH) -->
+            <!-- ========================================== -->
+            <div id="screen-home" class="app-screen">
+                <!-- Authentic App Header with Hamburger and Sathi Help Icon -->
+                <div class="app-header-bar">
+                    <button class="header-icon-btn ripple" id="btn-open-drawer" title="Menu"><i class="fa-solid fa-bars"></i></button>
+                    <span class="app-header-title">uber</span>
+                    <!-- Quick help button inside header (Toggles Sathi tutor) -->
+                    <button class="header-icon-btn help-trigger-btn ripple" id="btn-tutor-help-toggle" title="Ask Sathi"><i class="fa-solid fa-circle-question"></i></button>
+                </div>
+
+                <!-- Interactive SVG Map Canvas -->
+                <div class="map-container" id="home-map">
+                    <!-- Dynamic inline SVG for customized path animations -->
+                    <svg width="100%" height="100%" viewBox="0 0 400 600" class="svg-map" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Map base background (Light blue-green geographic tone) -->
+                        <rect width="400" height="600" fill="#e3ebf0"/>
+                        
+                        <!-- Winding River Ganga Mock (Lively blue) -->
+                        <path d="M -50,500 C 100,520 180,420 250,450 S 350,550 450,530" fill="none" stroke="#90caf9" stroke-width="36" stroke-linecap="round"/>
+                        <path d="M -50,500 C 100,520 180,420 250,450 S 350,550 450,530" fill="none" stroke="#e3f2fd" stroke-width="6" stroke-dasharray="8, 12" stroke-linecap="round" opacity="0.6"/>
+
+                        <!-- Parks & Green Spaces -->
+                        <rect x="20" y="50" width="130" height="100" rx="15" fill="#a5d6a7" opacity="0.8"/>
+                        <text x="35" y="75" font-family="FontAwesome" font-size="12" fill="#2e7d32">&#xf1bb;</text>
+                        <text x="52" y="73" font-family="Outfit" font-size="10" font-weight="600" fill="#2e7d32">Nehru National Park</text>
+                        
+                        <circle cx="340" cy="240" r="45" fill="#a5d6a7" opacity="0.8"/>
+
+                        <!-- Railway Line (Dashed black/grey) -->
+                        <path d="M 0,70 L 400,130" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="square"/>
+                        <path d="M 0,70 L 400,130" fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="10, 10"/>
+                        <text x="220" y="95" font-family="Outfit" font-size="9" font-weight="700" fill="#475569" transform="rotate(8.5 220 95)">RAILWAY TRACK</text>
+
+                        <!-- Roads Grid Structure (High Contrast, Beautiful Borders) -->
+                        <!-- 1. MG Road (Main Highway crossing vertically) -->
+                        <path d="M 100,-10 L 100,610" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-linecap="square"/>
+                        <path d="M 100,-10 L 100,610" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="square"/>
+                        <path d="M 100,-10 L 100,610" fill="none" stroke="#ffb300" stroke-width="2" stroke-dasharray="8, 8"/>
+                        
+                        <!-- 2. Bazaar Road (Horizontal crossing upper map) -->
+                        <path d="M -10,180 L 410,180" fill="none" stroke="#cbd5e1" stroke-width="20" stroke-linecap="square"/>
+                        <path d="M -10,180 L 410,180" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="square"/>
+                        <path d="M -10,180 L 410,180" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5, 5"/>
+
+                        <!-- 3. Hospital Lane (Horizontal crossing middle map) -->
+                        <path d="M -10,300 L 410,300" fill="none" stroke="#cbd5e1" stroke-width="20" stroke-linecap="square"/>
+                        <path d="M -10,300 L 410,300" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="square"/>
+
+                        <!-- 4. Station road diagonal -->
+                        <path d="M 100,180 Q 250,200 300,320 T 400,400" fill="none" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round"/>
+                        <path d="M 100,180 Q 250,200 300,320 T 400,400" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+
+                        <!-- Bridges over the river -->
+                        <rect x="85" y="440" width="30" height="24" rx="2" fill="#b4c6d0" stroke="#7f8d96" stroke-width="1.5"/>
+                        <line x1="85" y1="446" x2="115" y2="446" stroke="#ffffff" stroke-width="2"/>
+                        <line x1="85" y1="458" x2="115" y2="458" stroke="#ffffff" stroke-width="2"/>
+
+                        <!-- Street Name Labels -->
+                        <text x="112" y="240" font-family="Outfit" font-size="9" font-weight="600" fill="#94a3b8" transform="rotate(90 112 240)">MG HIGHWAY</text>
+                        <text x="240" y="174" font-family="Outfit" font-size="9" font-weight="600" fill="#94a3b8">BAZAAR ROAD</text>
+                        <text x="40" y="294" font-family="Outfit" font-size="9" font-weight="600" fill="#94a3b8">HOSPITAL LANE</text>
+                        <text x="210" y="260" font-family="Outfit" font-size="9" font-weight="600" fill="#94a3b8" transform="rotate(40 210 260)">STATION ROAD</text>
+
+                        <!-- Visual Landmarks Icons & Flags -->
+                        <!-- A. Hospital Landmark -->
+                        <g transform="translate(300, 300)" opacity="0.95">
+                            <rect x="-24" y="-24" width="48" height="34" rx="8" fill="#ffffff" stroke="#e74c3c" stroke-width="2"/>
+                            <text x="0" y="-3" font-family="FontAwesome" font-size="16" fill="#e74c3c" text-anchor="middle">&#xf0f8;</text>
+                            <text x="0" y="22" font-family="Outfit" font-size="9" font-weight="700" fill="#c0392b" text-anchor="middle">CITY HOSP</text>
+                        </g>
+
+                        <!-- B. Train Station Landmark -->
+                        <g transform="translate(330, 85)" opacity="0.95">
+                            <rect x="-24" y="-24" width="48" height="34" rx="8" fill="#ffffff" stroke="#f39c12" stroke-width="2"/>
+                            <text x="0" y="-3" font-family="FontAwesome" font-size="16" fill="#f39c12" text-anchor="middle">&#xf238;</text>
+                            <text x="0" y="22" font-family="Outfit" font-size="8.5" font-weight="700" fill="#d35400" text-anchor="middle">STATION</text>
+                        </g>
+
+                        <!-- C. Bazaar / Market Landmark -->
+                        <g transform="translate(40, 180)" opacity="0.95">
+                            <rect x="-24" y="-24" width="48" height="34" rx="8" fill="#ffffff" stroke="#2ecc71" stroke-width="2"/>
+                            <text x="0" y="-3" font-family="FontAwesome" font-size="16" fill="#2ecc71" text-anchor="middle">&#xf291;</text>
+                            <text x="0" y="22" font-family="Outfit" font-size="9" font-weight="700" fill="#27ae60" text-anchor="middle">MARKET</text>
+                        </g>
+
+                        <!-- User Pin (Safe Clinic) -->
+                        <g id="user-pin" class="map-pin">
+                            <circle cx="100" cy="300" r="14" fill="rgba(31, 116, 255, 0.25)" class="ping-wave"/>
+                            <circle cx="100" cy="300" r="8" fill="#1f74ff"/>
+                            <circle cx="100" cy="300" r="4" fill="#ffffff"/>
+                            <rect x="75" y="312" width="50" height="12" rx="4" fill="#1f74ff"/>
+                            <text x="100" y="321" font-family="Outfit" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">MY LOCATION</text>
+                        </g>
+
+                        <!-- Mock Cab Icons scattered around -->
+                        <g id="mock-cab-1" class="mock-cab">
+                            <circle cx="280" cy="180" r="12" fill="#000000"/>
+                            <text x="280" y="184" font-family="FontAwesome" font-size="10" fill="#ffc043" text-anchor="middle">&#xf1b9;</text>
+                        </g>
+                        <g id="mock-cab-2" class="mock-cab">
+                            <circle cx="100" cy="80" r="12" fill="#000000"/>
+                            <text x="100" y="84" font-family="FontAwesome" font-size="10" fill="#ffc043" text-anchor="middle">&#xf1b9;</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="home-bottom-card">
+                    <!-- Search Trigger Box -->
+                    <div class="search-trigger-box ripple" id="trigger-search">
+                        <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <span class="search-placeholder">Where to?</span>
+                    </div>
+
+                    <!-- Visual Quick Suggestions Section -->
+                    <div class="quick-suggestions-section">
+                        <h4 class="section-title">Tap a Common Destination below:</h4>
+                        <div class="suggestion-grid">
+                            <div class="suggestion-item ripple" data-destination="City General Hospital">
+                                <div class="suggestion-icon hospital"><i class="fa-solid fa-square-h"></i></div>
+                                <span class="suggestion-name">Hospital</span>
+                                <span class="suggestion-sub">Doctor & Medical</span>
+                            </div>
+                            <div class="suggestion-item ripple" data-destination="Central Train Station">
+                                <div class="suggestion-icon station"><i class="fa-solid fa-train"></i></div>
+                                <span class="suggestion-name">Train Station</span>
+                                <span class="suggestion-sub">Railway & Travel</span>
+                            </div>
+                            <div class="suggestion-item ripple" data-destination="Main Local Market">
+                                <div class="suggestion-icon market"><i class="fa-solid fa-basket-shopping"></i></div>
+                                <span class="suggestion-name">Local Market</span>
+                                <span class="suggestion-sub">Bazaar & Grocery</span>
+                            </div>
+                            <div class="suggestion-item ripple" data-destination="My Sweethome Lane">
+                                <div class="suggestion-icon home-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                                <span class="suggestion-name">My Home</span>
+                                <span class="suggestion-sub">Go back home</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 2. LOCATION SEARCH SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-search" class="app-screen">
+                <div class="search-header">
+                    <button class="back-btn ripple" id="btn-search-back"><i class="fa-solid fa-arrow-left"></i></button>
+                    <h3>Choose Destination</h3>
+                    <button class="header-icon-btn help-trigger-btn ripple" id="btn-search-help-toggle" title="Ask Sathi"><i class="fa-solid fa-circle-question"></i></button>
+                </div>
+
+                <div class="input-group-container">
+                    <!-- Pickup Line Indicator -->
+                    <div class="line-indicator">
+                        <div class="dot blue"></div>
+                        <div class="dashed-line"></div>
+                        <div class="dot square black"></div>
+                    </div>
+                    
+                    <div class="inputs-container">
+                        <div class="search-input-wrapper">
+                            <input type="text" id="input-pickup" value="My Current Location (Safe Clinic)" readonly>
+                        </div>
+                        <div class="search-input-wrapper" id="destination-wrapper">
+                            <input type="text" id="input-destination" placeholder="Enter destination..." readonly>
+                            <button class="clear-btn" id="btn-clear-dest" style="display:none;"><i class="fa-solid fa-circle-xmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Interactive Keyboard Mock -->
+                <div class="simulated-search-results">
+                    <h4 class="results-title">Suggestions for Practice:</h4>
+                    <div class="results-list">
+                        <div class="result-row ripple" data-destination="City General Hospital">
+                            <div class="result-avatar hospital"><i class="fa-solid fa-hospital"></i></div>
+                            <div class="result-details">
+                                <span class="result-name">City General Hospital</span>
+                                <span class="result-sub">Main Road, Sector 4</span>
+                            </div>
+                        </div>
+                        <div class="result-row ripple" data-destination="Central Train Station">
+                            <div class="result-avatar station"><i class="fa-solid fa-train"></i></div>
+                            <div class="result-details">
+                                <span class="result-name">Central Train Station</span>
+                                <span class="result-sub">Platform Road, Metro Terminal</span>
+                            </div>
+                        </div>
+                        <div class="result-row ripple" data-destination="Main Local Market">
+                            <div class="result-avatar market"><i class="fa-solid fa-store"></i></div>
+                            <div class="result-details">
+                                <span class="result-name">Main Local Market</span>
+                                <span class="result-sub">Bazaar Lane, Shops Center</span>
+                            </div>
+                        </div>
+                        <div class="result-row ripple" data-destination="My Sweethome Lane">
+                            <div class="result-avatar home-icon"><i class="fa-solid fa-home"></i></div>
+                            <div class="result-details">
+                                <span class="result-name">My Sweethome Lane</span>
+                                <span class="result-sub">Residential Sector B, House 42</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 3. RIDE SELECT SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-ride-select" class="app-screen">
+                <div class="ride-select-header">
+                    <button class="back-btn ripple" id="btn-ride-back"><i class="fa-solid fa-arrow-left"></i></button>
+                    <h3>Select Ride Type</h3>
+                    <button class="header-icon-btn help-trigger-btn ripple" id="btn-ride-help-toggle" title="Ask Sathi"><i class="fa-solid fa-circle-question"></i></button>
+                </div>
+
+                <div class="map-container flex-half" id="ride-map">
+                    <!-- SVG map with route path drawn -->
+                    <svg width="100%" height="100%" viewBox="0 0 400 300" class="svg-map" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" fill="#e3ebf0"/>
+                        
+                        <!-- Green spaces -->
+                        <rect x="-10" y="200" width="120" height="120" rx="10" fill="#a5d6a7" opacity="0.6"/>
+                        <circle cx="350" cy="50" r="60" fill="#a5d6a7" opacity="0.6"/>
+
+                        <!-- Intersecting Streets -->
+                        <path d="M 120,-10 L 120,310" fill="none" stroke="#cbd5e1" stroke-width="16"/>
+                        <path d="M 120,-10 L 120,310" fill="none" stroke="#ffffff" stroke-width="12"/>
+
+                        <!-- Main Route Road (Horizontal MG Highway) -->
+                        <path d="M 40,150 L 360,150" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-linecap="round"/>
+                        <path d="M 40,150 L 360,150" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M 40,150 L 360,150" fill="none" stroke="#ffb300" stroke-width="2" stroke-dasharray="6, 6"/>
+
+                        <!-- Active Route line overlaying the main path -->
+                        <path d="M 80,150 L 320,150" fill="none" stroke="#1f74ff" stroke-width="6" stroke-linecap="round" class="route-line-anim"/>
+
+                        <text x="200" y="138" font-family="Outfit" font-size="9" font-weight="700" fill="#1f74ff" text-anchor="middle">ROUTE LINE (MG HIGHWAY)</text>
+
+                        <!-- User Pin -->
+                        <g transform="translate(80, 150)">
+                            <circle cx="0" cy="0" r="12" fill="rgba(31, 116, 255, 0.3)"/>
+                            <circle cx="0" cy="0" r="6" fill="#1f74ff"/>
+                            <rect x="-35" y="-30" width="70" height="15" rx="4" fill="#1f74ff" stroke="#ffffff" stroke-width="1"/>
+                            <text x="0" y="-20" font-family="Outfit" font-size="8" font-weight="800" fill="#ffffff" text-anchor="middle">Safe Clinic (You)</text>
+                        </g>
+
+                        <!-- Destination Pin -->
+                        <g transform="translate(320, 150)">
+                            <circle cx="0" cy="0" r="12" fill="rgba(0, 0, 0, 0.25)"/>
+                            <circle cx="0" cy="0" r="6" fill="#000000"/>
+                            <rect x="-38" y="-30" width="76" height="15" rx="4" fill="#000000" stroke="#ffffff" stroke-width="1"/>
+                            <text x="0" y="-20" font-family="Outfit" font-size="8" font-weight="800" fill="#ffffff" text-anchor="middle" id="ride-map-dest-label">Destination</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="ride-select-options">
+                    <h4 class="options-heading">Choose a vehicle that fits your budget:</h4>
+                    
+                    <div class="ride-cards-container">
+                        <!-- 1. Uber Bike Card (NEW SECTION!) -->
+                        <div class="ride-card ripple" data-ride-type="bike" data-price="₹25" data-time="2 min">
+                            <div class="ride-card-main">
+                                <div class="ride-card-icon bike"><i class="fa-solid fa-motorcycle"></i></div>
+                                <div class="ride-card-info">
+                                    <div class="ride-card-title">Uber Moto <span class="ride-popular">Fastest</span></div>
+                                    <div class="ride-card-meta"><i class="fa-solid fa-user"></i> 1 seat • Quick bike ride (includes helmet)</div>
+                                </div>
+                                <div class="ride-card-pricing">
+                                    <div class="ride-price">₹25</div>
+                                    <div class="ride-eta">2 mins away</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Auto Card - Price updated to Indian Rupee INR (₹50) -->
+                        <div class="ride-card ripple active" data-ride-type="auto" data-price="₹50" data-time="3 min">
+                            <div class="ride-card-main">
+                                <div class="ride-card-icon auto"><i class="fa-solid fa-tricycle" style="font-size:16px;">🛺</i></div>
+                                <div class="ride-card-info">
+                                    <div class="ride-card-title">Auto Rickshaw <span class="ride-popular">Popular</span></div>
+                                    <div class="ride-card-meta"><i class="fa-solid fa-user"></i> 3 seats • Open air, budget-friendly</div>
+                                </div>
+                                <div class="ride-card-pricing">
+                                    <div class="ride-price">₹50</div>
+                                    <div class="ride-eta">3 mins away</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Budget Sedan Card - Price updated to Indian Rupee INR (₹90) -->
+                        <div class="ride-card ripple" data-ride-type="budget" data-price="₹90" data-time="5 min">
+                            <div class="ride-card-main">
+                                <div class="ride-card-icon car-budget"><i class="fa-solid fa-car"></i></div>
+                                <div class="ride-card-info">
+                                    <div class="ride-card-title">Uber Go</div>
+                                    <div class="ride-card-meta"><i class="fa-solid fa-user"></i> 4 seats • AC Hatchbacks</div>
+                                </div>
+                                <div class="ride-card-pricing">
+                                    <div class="ride-price">₹90</div>
+                                    <div class="ride-eta">5 mins away</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Premium Card - Price updated to Indian Rupee INR (₹150) -->
+                        <div class="ride-card ripple" data-ride-type="premium" data-price="₹150" data-time="2 min">
+                            <div class="ride-card-main">
+                                <div class="ride-card-icon car-premium"><i class="fa-solid fa-car-side"></i></div>
+                                <div class="ride-card-info">
+                                    <div class="ride-card-title">Uber Premier</div>
+                                    <div class="ride-card-meta"><i class="fa-solid fa-user"></i> 4 seats • Premium Sedans & top drivers</div>
+                                </div>
+                                <div class="ride-card-pricing">
+                                    <div class="ride-price">₹150</div>
+                                    <div class="ride-eta">2 mins away</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- payment Selector Mock (Now Clickable / Interactive!) -->
+                    <div class="payment-method-row ripple" id="trigger-payment-sheet">
+                        <div class="payment-icon" id="selected-payment-icon-wrapper"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="payment-name" id="selected-payment-name-text">Cash Payment (Pay driver when ride ends)</div>
+                        <div class="change-payment-text" id="payment-status-badge">Change</div>
+                    </div>
+
+                    <!-- Big Confirm Button -->
+                    <button class="btn btn-primary btn-full ripple" id="btn-confirm-ride">
+                        CONFIRM RIDE BOOKING
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 4. DRIVER MATCHING SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-matching" class="app-screen">
+                <div class="matching-container">
+                    <div class="radar-animation">
+                        <div class="radar-ring r1"></div>
+                        <div class="radar-ring r2"></div>
+                        <div class="radar-ring r3"></div>
+                        <div class="radar-center">
+                            <i class="fa-solid fa-magnifying-glass-location"></i>
+                        </div>
+                    </div>
+                    
+                    <h2 class="matching-title">Finding Your Driver...</h2>
+                    <p class="matching-subtitle">We are contacting nearby drivers. Practice apps simulate this in 15 seconds to feel realistic!</p>
+
+                    <!-- Informational Digital Literacy Card -->
+                    <div class="educational-tip-card">
+                        <div class="tip-header">
+                            <i class="fa-solid fa-lightbulb icon-bulb"></i>
+                            <span>TRAINING NOTE</span>
+                        </div>
+                        <p class="tip-content">In the real app, this screen matching may take 1 to 2 minutes depending on driver availability. Do not close the app while it searches!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 5. DRIVER ARRIVING SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-driver-arriving" class="app-screen">
+                <!-- SVG map showing a taxi moving towards user -->
+                <div class="map-container flex-half" id="arriving-map">
+                    <svg width="100%" height="100%" viewBox="0 0 400 300" class="svg-map" id="svg-arriving-map" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" fill="#e3ebf0"/>
+                        
+                        <!-- River crossing corner -->
+                        <path d="M 280,-40 C 310,60 300,120 380,150" fill="none" stroke="#90caf9" stroke-width="24" stroke-linecap="round"/>
+
+                        <!-- Diagonal streets -->
+                        <path d="M -10,60 L 410,210" fill="none" stroke="#cbd5e1" stroke-width="16"/>
+                        <path d="M -10,60 L 410,210" fill="none" stroke="#ffffff" stroke-width="12"/>
+
+                        <!-- Main curve road where taxi moves -->
+                        <path d="M 200,20 Q 200,150 150,150 T 80,150" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 200,20 Q 200,150 150,150 T 80,150" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                        
+                        <!-- Highlight Route Line visual -->
+                        <path id="arriving-route-path" d="M 200,20 Q 200,150 150,150 T 80,150" fill="none" stroke="#1f74ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+
+                        <text x="180" y="240" font-family="Outfit" font-size="9" font-weight="600" fill="#94a3b8">Bazaar Lane Intersection</text>
+
+                        <!-- User Pickup Pin -->
+                        <g transform="translate(80, 150)">
+                            <circle cx="0" cy="0" r="14" fill="rgba(31, 116, 255, 0.25)" class="ping-wave"/>
+                            <circle cx="0" cy="0" r="6" fill="#1f74ff"/>
+                            <rect x="-35" y="14" width="70" height="14" rx="4" fill="#1f74ff"/>
+                            <text x="0" y="24" font-family="Outfit" font-size="8.5" font-weight="800" fill="#ffffff" text-anchor="middle">Pickup Point</text>
+                        </g>
+
+                        <!-- Moving Cab -->
+                        <g id="animated-cab" transform="translate(200, 20)">
+                            <circle cx="0" cy="0" r="15" fill="#000000" class="pulse-marker"/>
+                            <!-- Auto Rickshaw or Car icon based on selection -->
+                            <text x="0" y="4" font-family="FontAwesome" font-size="12" fill="#ffc043" text-anchor="middle" id="animated-cab-icon">&#xf1b9;</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="driver-arriving-card">
+                    <!-- Status Header -->
+                    <div class="arriving-status-header">
+                        <span class="status-primary">Driver is Arriving</span>
+                        <span class="status-time" id="arriving-eta">Arrives in 3 mins</span>
+                    </div>
+
+                    <!-- OTP Code Container (Safety Instruction) -->
+                    <div class="otp-verification-box">
+                        <span class="otp-label">SHARE RIDE OTP:</span>
+                        <span class="otp-code">4 9 2 1</span>
+                    </div>
+
+                    <!-- Driver Profile Details Row -->
+                    <div class="driver-profile-row">
+                        <div class="driver-avatar-wrapper">
+                            <div class="driver-photo-mock"><i class="fa-solid fa-user-tie"></i></div>
+                            <span class="driver-rating">4.9 <i class="fa-solid fa-star"></i></span>
+                        </div>
+                        <div class="driver-text-details">
+                            <h4 class="driver-name" id="driver-name-label">Rajesh Kumar (Auto)</h4>
+                            <span class="driver-vehicle" id="driver-vehicle-label">Green Auto Rickshaw</span>
+                            <div class="vehicle-plate" id="driver-plate-label">DL-1CA-1234</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Call & Action Buttons -->
+                    <div class="driver-actions-grid">
+                        <button class="btn btn-call-driver ripple" id="btn-call-driver">
+                            <i class="fa-solid fa-phone"></i> Call Driver
+                        </button>
+                        <button class="btn btn-secondary btn-cancel-ride ripple" id="btn-cancel-arriving">
+                            Cancel Ride
+                        </button>
+                    </div>
+
+                    <!-- Informational Box -->
+                    <div class="safety-tip-banner">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Check driver's face & number plate before boarding!</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 6. TRIP IN-PROGRESS SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-trip-progress" class="app-screen">
+                <div class="map-container flex-half" id="progress-map">
+                    <svg width="100%" height="100%" viewBox="0 0 400 300" class="svg-map" id="svg-progress-map" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" fill="#e3ebf0"/>
+                        
+                        <!-- Side parks -->
+                        <rect x="120" y="20" width="160" height="60" rx="10" fill="#a5d6a7" opacity="0.6"/>
+
+                        <!-- Intersecting Vertical Avenue -->
+                        <path d="M 200,-10 L 200,310" fill="none" stroke="#cbd5e1" stroke-width="16"/>
+                        <path d="M 200,-10 L 200,310" fill="none" stroke="#ffffff" stroke-width="12"/>
+
+                        <!-- Horizontal Main Road (Trip Highway) -->
+                        <path d="M 40,150 L 360,150" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-linecap="round"/>
+                        <path d="M 40,150 L 360,150" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+                        <path d="M 40,150 L 360,150" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4, 4"/>
+
+                        <!-- Overlay Trip Line -->
+                        <path id="progress-route-path" d="M 80,150 L 320,150" fill="none" stroke="#1f74ff" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+
+                        <text x="200" y="240" font-family="Outfit" font-size="9" font-weight="600" fill="#94a3b8">MG HIGHWAY CENTER</text>
+
+                        <!-- User Pin (Start Point) -->
+                        <g transform="translate(80, 150)">
+                            <circle cx="0" cy="0" r="5" fill="#94a3b8"/>
+                            <text x="0" y="22" font-family="Outfit" font-size="8" font-weight="700" fill="#64748b" text-anchor="middle">Start Spot</text>
+                        </g>
+
+                        <!-- Destination Pin -->
+                        <g transform="translate(320, 150)">
+                            <circle cx="0" cy="0" r="12" fill="rgba(0, 0, 0, 0.25)"/>
+                            <circle cx="0" cy="0" r="6" fill="#000000"/>
+                            <rect x="-35" y="-30" width="70" height="15" rx="4" fill="#000000" stroke="#ffffff" stroke-width="1"/>
+                            <text x="0" y="-20" font-family="Outfit" font-size="8" font-weight="800" fill="#ffffff" text-anchor="middle" id="progress-dest-label">Hospital</text>
+                        </g>
+
+                        <!-- Running Taxi -->
+                        <g id="running-cab" transform="translate(80, 150)">
+                            <circle cx="0" cy="0" r="14" fill="#1f74ff" class="pulse-marker"/>
+                            <text x="0" y="4" font-family="FontAwesome" font-size="12" fill="#ffffff" text-anchor="middle" id="running-cab-icon">&#xf1b9;</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="trip-progress-card">
+                    <div class="progress-status-row">
+                        <span class="progress-title">Your Trip is in Progress</span>
+                        <span class="progress-eta" id="trip-eta">2 mins remaining</span>
+                    </div>
+
+                    <!-- Graphical Progress Bar -->
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="trip-progress-bar"></div>
+                    </div>
+
+                    <div class="trip-info-box">
+                        <div class="info-row">
+                            <span class="info-lbl">Destination:</span>
+                            <span class="info-val" id="progress-dest-text">City General Hospital</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-lbl">Payment Method:</span>
+                            <span class="info-val" id="progress-payment-text-lbl">Cash (Pay <span id="progress-cost-text">₹50</span> at destination)</span>
+                        </div>
+                    </div>
+
+                    <!-- Digital Literacy Info Panel -->
+                    <div class="safety-awareness-card">
+                        <div class="awareness-header">
+                            <i class="fa-solid fa-hand-holding-hand"></i>
+                            <span>SAFETY DURING THE TRIP</span>
+                        </div>
+                        <p class="awareness-content">Keep an eye on the blue path. If the driver takes a completely wrong route, you can always share details with family or tap 'Emergency Help' on real apps.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 7. TRIP COMPLETED / FEEDBACK SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-completed" class="app-screen">
+                <div class="completed-container">
+                    <div class="success-seal-animation">
+                        <div class="seal-ring"></div>
+                        <i class="fa-solid fa-circle-check seal-icon"></i>
+                    </div>
+
+                    <h2 class="completed-title">You Have Arrived Safely!</h2>
+                    <p class="completed-subtitle">Trip complete. Let's practice how to finish up responsibly.</p>
+
+                    <!-- Cash Due Card (Becomes Payment Receipt for Online/Card modes!) -->
+                    <div class="cash-due-card" id="cash-payment-info-box">
+                        <span class="cash-label" id="receipt-due-label">CASH AMOUNT TO PAY DRIVER</span>
+                        <div class="cash-value" id="final-cost-text">₹50</div>
+                        <span class="cash-reminder" id="receipt-due-remind">Please hand this exact cash amount to the driver now.</span>
+                    </div>
+
+                    <!-- Authentic Fare breakdown Receipt (NEW DETAIL!) -->
+                    <div class="receipt-breakdown-card">
+                        <h4 class="receipt-title">Payment Receipt Breakdown</h4>
+                        <div class="receipt-row-item">
+                            <span>Base Ride Fare:</span>
+                            <span id="receipt-base">₹38.50</span>
+                        </div>
+                        <div class="receipt-row-item">
+                            <span>Speed & Fuel Surcharge:</span>
+                            <span id="receipt-surcharge">₹7.00</span>
+                        </div>
+                        <div class="receipt-row-item">
+                            <span>CGST + SGST Tax (5%):</span>
+                            <span id="receipt-tax">₹2.25</span>
+                        </div>
+                        <div class="receipt-row-item">
+                            <span>Safe Booking Fee:</span>
+                            <span id="receipt-fee">₹2.25</span>
+                        </div>
+                        <div class="receipt-row-item total">
+                            <span>Total Amount Paid:</span>
+                            <span id="receipt-total-fare">₹50.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Rating Simulator -->
+                    <div class="rating-box">
+                        <h4>Tap stars to rate your driver Rajesh:</h4>
+                        <div class="stars-row" id="stars-container">
+                            <i class="fa-regular fa-star star ripple" data-star="1"></i>
+                            <i class="fa-regular fa-star star ripple" data-star="2"></i>
+                            <i class="fa-regular fa-star star ripple" data-star="3"></i>
+                            <i class="fa-regular fa-star star ripple" data-star="4"></i>
+                            <i class="fa-regular fa-star star ripple" data-star="5"></i>
+                        </div>
+                        <span class="rating-feedback-text" id="rating-feedback">Select stars to finish</span>
+                    </div>
+
+                    <button class="btn btn-primary btn-full ripple disabled" id="btn-show-certificate">
+                        FINISH & GET CERTIFICATE!
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 8. ACTIVITY / PAST RIDES SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-activity" class="app-screen">
+                <div class="search-header">
+                    <button class="back-btn ripple" id="btn-activity-back"><i class="fa-solid fa-arrow-left"></i></button>
+                    <h3>Your Activity</h3>
+                    <button class="header-icon-btn help-trigger-btn ripple" id="btn-activity-help-toggle" title="Ask Sathi"><i class="fa-solid fa-circle-question"></i></button>
+                </div>
+                
+                <div class="activity-container">
+                    <h4 class="activity-section-title">PAST RIDE HISTORY</h4>
+                    <div class="past-rides-list" id="past-rides-list-container">
+                        <!-- Past rides will go here dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 9. WALLET SCREEN -->
+            <!-- ========================================== -->
+            <div id="screen-wallet" class="app-screen">
+                <div class="search-header">
+                    <button class="back-btn ripple" id="btn-wallet-back"><i class="fa-solid fa-arrow-left"></i></button>
+                    <h3>Uber Wallet</h3>
+                    <button class="header-icon-btn help-trigger-btn ripple" id="btn-wallet-help-toggle" title="Ask Sathi"><i class="fa-solid fa-circle-question"></i></button>
+                </div>
+                
+                <div class="wallet-container">
+                    <!-- Balance Display Card -->
+                    <div class="wallet-balance-card">
+                        <span class="balance-lbl">CURRENT PREPAID BALANCE</span>
+                        <div class="balance-val" id="wallet-balance-display">₹250.00</div>
+                        <span class="balance-desc"><i class="fa-solid fa-shield-halved"></i> 100% Safe Sandbox Rupees</span>
+                    </div>
+                    
+                    <!-- Add Money Form -->
+                    <div class="wallet-recharge-section">
+                        <h4 class="activity-section-title">Recharge Wallet</h4>
+                        
+                        <div class="recharge-quick-amounts">
+                            <button class="btn-quick-amount ripple" data-amount="100">+ ₹100</button>
+                            <button class="btn-quick-amount ripple" data-amount="200">+ ₹200</button>
+                            <button class="btn-quick-amount ripple" data-amount="500">+ ₹500</button>
+                        </div>
+                        
+                        <div class="recharge-input-wrapper">
+                            <span class="recharge-currency-symbol">₹</span>
+                            <input type="number" id="input-recharge-amount" placeholder="Enter amount to add" min="10" max="5000">
+                        </div>
+                        
+                        <button class="btn btn-primary btn-full ripple" id="btn-recharge-submit">
+                            <i class="fa-solid fa-circle-plus"></i> ADD MONEY TO WALLET
+                        </button>
+                    </div>
+
+                    <!-- Sandbox Transaction Log -->
+                    <div class="wallet-transactions">
+                        <h4 class="activity-section-title">Recent Transactions</h4>
+                        <div class="transactions-list" id="wallet-transactions-list">
+                            <!-- Transactions will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /app-viewport -->
+
+        <!-- ========================================== -->
+        <!-- DYNAMIC GUIDE OVERLAY ("SATHI") -->
+        <!-- ========================================== -->
+        <div id="guide-overlay" class="guide-panel">
+            <div class="guide-avatar-area">
+                <div class="guide-avatar">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="guide-identity">
+                    <span class="guide-name">Sathi</span>
+                    <span class="guide-sub">Your Friendly Coach</span>
+                </div>
+                <!-- Minimize Sathi Button (Strictly minimizes inside panel) -->
+                <button class="tutor-minimize-btn ripple" id="btn-minimize-tutor" title="Minimize Help"><i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+            
+            <div class="guide-bubble-box">
+                <p id="guide-instruction-text">Hello! I will hold your hand and teach you how to book a taxi step-by-step. Tap the button below to start!</p>
+                <div class="guide-actions">
+                    <button class="btn btn-small btn-guide-next ripple" id="btn-guide-action">Got It!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PHONE CALL SIMULATOR PANEL -->
+        <!-- ========================================== -->
+        <div id="call-simulator-overlay" class="call-overlay">
+            <div class="call-card">
+                <div class="call-header-status">
+                    <div class="call-pulse-signal"></div>
+                    <span id="call-state-text">DIALING DRIVER...</span>
+                </div>
+                
+                <div class="call-avatar-mock">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                
+                <h3 class="call-party-name" id="call-driver-name">Rajesh Kumar</h3>
+                <span class="call-party-sub">Driver Partner</span>
+
+                <!-- Dial dialog bubbles representing dialogue in call -->
+                <div class="dialogue-box" id="call-dialogue-box" style="display: none;">
+                    <div class="bubble-incoming">
+                        "Hello! Yes, I am on my way. I have started the trip, please wait at your main clinic gate. I will reach in 3 minutes!"
+                    </div>
+                </div>
+
+                <div class="call-controls">
+                    <!-- Red Hangup Button -->
+                    <button class="btn-hangup ripple" id="btn-hang-up">
+                        <i class="fa-solid fa-phone-slash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TRAINING COMPLETION CERTIFICATE MODAL -->
+        <!-- ========================================== -->
+        <div id="certificate-modal" class="cert-overlay">
+            <div class="cert-card">
+                <button class="cert-close-btn" id="btn-close-cert"><i class="fa-solid fa-xmark"></i></button>
+                
+                <div class="cert-content" id="printable-certificate">
+                    <div class="cert-border">
+                        <div class="cert-header">
+                            <i class="fa-solid fa-award cert-badge-icon"></i>
+                            <h2>CERTIFICATE OF LITERAL PROGRESS</h2>
+                            <span class="cert-sub">Digital Mobility Academy</span>
+                        </div>
+                        
+                        <p class="cert-intro">This is proudly presented to</p>
+                        
+                        <!-- Name input which updates the certificate text -->
+                        <div class="cert-name-input-wrapper">
+                            <input type="text" id="cert-user-name" placeholder="Enter Your Name Here" class="name-entry-field">
+                        </div>
+                        
+                        <p class="cert-body">
+                            for successfully completing the <strong>Mock Uber Booking Simulation Course</strong>, learning how to safely search locations, confirm ride charges, communicate with drivers, and pay fares in practice mode.
+                        </p>
+                        
+                        <div class="cert-footer">
+                            <div class="signature-block">
+                                <span class="sig-title">Training Director</span>
+                                <span class="sig-name">Sathi Assistant</span>
+                            </div>
+                            <div class="date-block">
+                                <span class="date-title">Date</span>
+                                <span class="date-val" id="cert-date">May 25, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-actions">
+                    <button class="btn btn-primary ripple" id="btn-share-cert">
+                        <i class="fa-solid fa-share-nodes"></i> Share Progress
+                    </button>
+                    <button class="btn btn-secondary ripple" id="btn-reset-simulator">
+                        <i class="fa-solid fa-rotate-left"></i> Practice Again
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- AUTHENTIC MOCK APP MENU SIDE DRAWER (NEW!) -->
+        <!-- ========================================== -->
+        <div id="side-menu-drawer" class="side-drawer-overlay">
+            <div class="side-drawer-card">
+                <div class="drawer-user-section">
+                    <div class="drawer-user-avatar">AM</div>
+                    <div class="drawer-user-meta">
+                        <h4 class="drawer-user-name">Aarav Mehta</h4>
+                        <span class="drawer-user-rating">4.85 ★ Rating</span>
+                    </div>
+                    <button class="drawer-close-btn" id="btn-close-drawer" title="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="drawer-links-container">
+                    <div class="drawer-link ripple" id="link-drawer-rides"><i class="fa-solid fa-clock-rotate-left"></i> Your Rides</div>
+                    <div class="drawer-link ripple" id="link-drawer-wallet"><i class="fa-solid fa-credit-card"></i> Wallet & Payments</div>
+                    <div class="drawer-link ripple"><i class="fa-solid fa-shield-heart"></i> Safety Settings</div>
+                    <div class="drawer-link ripple"><i class="fa-solid fa-gear"></i> App Settings</div>
+                    <div class="drawer-link ripple"><i class="fa-solid fa-circle-question"></i> Help & Support</div>
+                </div>
+
+                <div class="drawer-footer">
+                    <span class="drawer-app-version">Uber Mock Sandbox v2.4</span>
+                    <span class="drawer-safety-disclaimer">This is a safe training application.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PAYMENT METHOD BOTTOM SHEET MODAL (NEW!) -->
+        <!-- ========================================== -->
+        <div id="payment-selector-modal" class="bottom-sheet-overlay">
+            <div class="bottom-sheet-card">
+                <div class="bottom-sheet-drag-handle"></div>
+                <div class="bottom-sheet-header">
+                    <h3>Select Payment Method</h3>
+                    <button class="sheet-close-btn ripple" id="btn-close-payment-sheet"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="payment-options-list">
+                    <!-- Cash option -->
+                    <div class="payment-option-item ripple active" data-pay-method="cash" data-pay-name="Cash Payment" data-pay-icon="fa-wallet" data-pay-desc="Pay cash directly to the driver">
+                        <div class="pay-icon-box cash"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="pay-option-details">
+                            <span class="pay-option-title">Cash Payment</span>
+                            <span class="pay-option-desc">Pay cash directly when ride ends</span>
+                        </div>
+                        <div class="pay-option-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <!-- Wallet option -->
+                    <div class="payment-option-item ripple" data-pay-method="wallet" data-pay-name="Uber Wallet Balance" data-pay-icon="fa-coins" data-pay-desc="Prepaid wallet balance (₹250)">
+                        <div class="pay-icon-box wallet"><i class="fa-solid fa-coins"></i></div>
+                        <div class="pay-option-details">
+                            <span class="pay-option-title">Uber Wallet Balance</span>
+                            <span class="pay-option-desc" id="payment-wallet-desc">Prepaid wallet balance (₹250.00)</span>
+                        </div>
+                        <div class="pay-option-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <!-- Credit card option -->
+                    <div class="payment-option-item ripple" data-pay-method="credit" data-pay-name="Credit Card (SBI ...4321)" data-pay-icon="fa-credit-card" data-pay-desc="SBI Visa Credit Card">
+                        <div class="pay-icon-box card"><i class="fa-solid fa-credit-card"></i></div>
+                        <div class="pay-option-details">
+                            <span class="pay-option-title">Credit Card (SBI ...4321)</span>
+                            <span class="pay-option-desc">SBI Visa Credit Card online payment</span>
+                        </div>
+                        <div class="pay-option-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <!-- Debit card option -->
+                    <div class="payment-option-item ripple" data-pay-method="debit" data-pay-name="Debit Card (HDFC ...8765)" data-pay-icon="fa-credit-card" data-pay-desc="HDFC Rupay Debit Card">
+                        <div class="pay-icon-box card"><i class="fa-solid fa-credit-card"></i></div>
+                        <div class="pay-option-details">
+                            <span class="pay-option-title">Debit Card (HDFC ...8765)</span>
+                            <span class="pay-option-desc">HDFC Rupay Debit Card instant bank transfer</span>
+                        </div>
+                        <div class="pay-option-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- REALISTIC TOP NOTIFICATION TOAST (NEW!) -->
+        <!-- ========================================== -->
+        <div id="mock-notification" class="notification-toast">
+            <div class="notif-icon-box"><i class="fa-solid fa-bell"></i></div>
+            <div class="notif-text-box">
+                <span class="notif-header-title">Uber App Notification</span>
+                <p class="notif-message-body" id="notif-message-text">Your driver Rajesh Kumar has accepted your request and is arriving in 3 mins!</p>
+            </div>
+        </div>
+
+        <!-- Floating Ask Sathi Badge (Visible only when Sathi is minimized) -->
+        <div id="tutor-restore-badge" class="tutor-restore-badge ripple">
+            <i class="fa-solid fa-graduation-cap"></i> Ask Sathi
+        </div>
+
+    </div><!-- /virtual-phone -->
+
+    <!-- Confetti effects container -->
+    <div id="confetti-container" class="confetti-holder"></div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>
